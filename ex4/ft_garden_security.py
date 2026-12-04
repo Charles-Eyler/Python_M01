@@ -1,23 +1,23 @@
 class Plant:
     weekly_growth = 0
 
-    def __init__(self, name, height, age, growth):
+    def __init__(self, name: str, height: float, age: int, growth: float):
         self._name = name
         self._height = height
         self._age = age
         self._growth = growth
 
-    def show(self):
+    def show(self) -> None:
         print(f"Plant Created: {self._name}: {self._height}cm, "
               f"{self._age} days old\n")
 
-    def grow(self):
+    def grow(self) -> None:
         self._height = round(self._height + self._growth, 2)
 
     def age(self):
         self.age += 1
 
-    def set_height(self, height):
+    def set_height(self, height: float) -> None:
         if height == 0:
             print(f"{self._name}: Error, height can't be 0")
             print("Height uptade rejected")
@@ -28,7 +28,7 @@ class Plant:
             self._height = height
             print(f"Height updated: {self._height}cm")
 
-    def set_age(self, age):
+    def set_age(self, age) -> None:
         if age == 0:
             print(f"{self._name}: Error, age can't be 0")
             print("Age uptade rejected")
@@ -39,29 +39,29 @@ class Plant:
             self._age = age
             print(f"Age updated: {self._age} days")
 
-    def get_height(self):
+    def get_height(self) -> float:
         return self._height
 
-    def get_age(self):
+    def get_age(self) -> int:
         return self._age
 
 
 plant1 = Plant("Rose", 15.0, 10, 0.5)
 
 
-def valid_input():
+def valid_input() -> None:
     plant1.set_height(25)
     plant1.set_age(30)
     print("\n")
 
 
-def invalid_input():
+def invalid_input() -> None:
     plant1.set_height(-1)
     plant1.set_age(-1)
     print("\n")
 
 
-def ft_garden_security():
+def ft_garden_security() -> None:
     print("=== Garden Security System ===\n")
     plant1.show()
     valid_input()
