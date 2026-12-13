@@ -1,5 +1,11 @@
 class Plant:
-    def __init__(self, name: str, height: float, age: int, growth: float):
+    def __init__(
+                 self,
+                 name: str,
+                 height: float,
+                 age: int,
+                 growth: float) -> None:
+
         self._name = name
         self._height = height
         self._age = age
@@ -52,8 +58,6 @@ class Plant:
             self._grow_counter = 0
             self._show_counter = 0
             self._age_counter = 0
-# change this to have another class inside tree
-            self._shade_counter = 0
 
     @staticmethod
     def age_verification(age) -> str:
@@ -65,14 +69,14 @@ class Plant:
         return f"Is {age} days more than one year? -> {year_older}"
 
     @classmethod
-    def new_plant(cls) -> Plant:
+    def new_plant(cls) -> "Plant":
         anonymous = cls("Unknown plant", 0.0, 0, 0)
         return anonymous
 
 
 class Flower(Plant):
-    def __init__(self, name: str, heigth: float, age: int, 
-                 growth: float, bloom: bool, color: str):
+    def __init__(self, name: str, heigth: float, age: int,
+                 growth: float, bloom: bool, color: str) -> None:
         super().__init__(name, heigth, age, growth)
         self._color = color
         self._bloom = bloom
@@ -90,14 +94,20 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name: str, heigth: float, age: int, 
-                 growth: float, trunk_diameter: float):
+    def __init__(self, name: str, heigth: float, age: int,
+                 growth: float, trunk_diameter: float) -> None:
         super().__init__(name, heigth, age, growth)
         self._trunk_diameter = trunk_diameter
+        self._tree_stats = self.TreeStatistics()
+
+    class TreeStatistics:
+        def __init__(self) -> None:
+            self._shade_counter = 0
 
     def produce_shade(self) -> None:
         print(f"Tree {self._name} now produces a shade of"
               f" {self._height}cm long and {self._trunk_diameter}cm wide")
+        self._tree_stats._shade_counter += 1
 
     def show(self) -> None:
         super().show()
@@ -105,12 +115,11 @@ class Tree(Plant):
 
     def grow(self) -> None:
         super().grow()
-        self._stats._shade_counter += 1
 
 
 class Vegetable(Plant):
     def __init__(self, name: str, heigth: float, age: int, growth: float,
-                 harvest_season: str, nutricional_value: int):
+                 harvest_season: str, nutricional_value: int) -> None:
         super().__init__(name, heigth, age, growth)
         self._nutricional_value = nutricional_value
         self._harvest_season = harvest_season
@@ -126,8 +135,8 @@ class Vegetable(Plant):
 
 
 class Seed(Flower):
-    def __init__(self, name: str, heigth: float, age: int, 
-                 growth: float, bloom: bool, color: str):
+    def __init__(self, name: str, heigth: float, age: int,
+                 growth: float, bloom: bool, color: str) -> None:
         super().__init__(name, heigth, age, growth, bloom, color)
         self._seeds = 0
 
@@ -146,6 +155,8 @@ def plant_statistics(plant_name) -> None:
     print(f"Stats: {plant_name._stats._grow_counter} grow,"
           f" {plant_name._stats._age_counter}"
           f" age, {plant_name._stats._show_counter} show")
+    if plant_name.__class__ == Tree:
+        print(f"{plant_name._tree_stats._shade_counter} shade")
 
 
 rose = Flower("Rose", 15.0, 10, 0.5, False, "red")

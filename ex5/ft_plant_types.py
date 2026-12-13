@@ -1,7 +1,13 @@
 class Plant:
     weekly_growth = 0
 
-    def __init__(self, name: str, height: float, age: int, growth: float):
+    def __init__(
+                 self,
+                 name: str,
+                 height: float,
+                 age: int,
+                 growth: float) -> None:
+
         self._name = name
         self._height = height
         self._age = age
@@ -66,7 +72,7 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name: str, heigth: float, age: int, growth: float, 
+    def __init__(self, name: str, heigth: float, age: int, growth: float,
                  trunk_diameter: float):
         super().__init__(name, heigth, age, growth)
         self._trunk_diameter = trunk_diameter
@@ -82,7 +88,7 @@ class Tree(Plant):
 
 
 class Vegetable(Plant):
-    def __init__(self, name: str, heigth: float, age: int, growth: float, 
+    def __init__(self, name: str, heigth: float, age: int, growth: float,
                  harvest_season: str, nutricional_value: int):
         super().__init__(name, heigth, age, growth)
         self._nutricional_value = nutricional_value

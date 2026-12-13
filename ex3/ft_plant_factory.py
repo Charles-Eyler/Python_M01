@@ -1,5 +1,11 @@
 class Plant:
-    def __init__(self, name, height, age, growth) -> None:
+    def __init__(
+                self,
+                name: str,
+                height: float,
+                age: int,
+                growth: float) -> None:
+
         self.name = name
         self.height = height
         self.age_days = age
@@ -20,10 +26,10 @@ plant1 = Plant("Rose", 25.0, 30, 0.5)
 plant2 = Plant("Oak", 200.0, 365, 0.1)
 plant3 = Plant("Cactus", 5.0, 90, 1)
 plant4 = Plant("Sunflower", 80.0, 45, 0.5)
-plant5 = Plant("Fern", 15, 120, 0.2)
+plant5 = Plant("Fern", 15.0, 120, 0.2)
 
 
-def ft_plant_growth():
+def ft_plant_growth() -> None:
     print("=== Plant Factory Output ===")
     Plant.show(plant1)
     Plant.show(plant2)

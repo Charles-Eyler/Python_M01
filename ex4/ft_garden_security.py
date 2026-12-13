@@ -1,7 +1,13 @@
 class Plant:
     weekly_growth = 0
 
-    def __init__(self, name: str, height: float, age: int, growth: float):
+    def __init__(
+                self,
+                name: str,
+                height: float,
+                age: int,
+                growth: float) -> None:
+
         self._name = name
         self._height = height
         self._age = age
@@ -14,8 +20,8 @@ class Plant:
     def grow(self) -> None:
         self._height = round(self._height + self._growth, 2)
 
-    def age(self):
-        self.age += 1
+    def age(self) -> None:
+        self._age += 1
 
     def set_height(self, height: float) -> None:
         if height == 0:
@@ -50,7 +56,7 @@ plant1 = Plant("Rose", 15.0, 10, 0.5)
 
 
 def valid_input() -> None:
-    plant1.set_height(25)
+    plant1.set_height(25.0)
     plant1.set_age(30)
     print("\n")
 
